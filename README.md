@@ -21,8 +21,10 @@ Deadline submit: 15 Dec 2026, 23:59 UTC. Hasil: 22 Dec 2026.
 
 - **Hari 1 (8 Des 2026):** repo + server proxy + snapshot pertama
   (`data/snapshots/2026-12-08.json`: 20 trending + 20 new pools).
-  Dashboard v1 menyusul Hari 2 (9 Des), Survival Radar Hari 3 (10 Des),
-  generator video Hari 5 (12 Des).
+- **Hari 2 (8 Des 2026):** Dashboard v1 (`site/index.html` + `site/app.js`) —
+  3 kartu (Trending / Baru lahir / Pasar global) + koin paling dicari,
+  dibaca dari snapshot lokal di `site/data/`, tanpa API key.
+  Survival Radar menyusul Hari 3 (10 Des), generator video Hari 5 (12 Des).
 
 ## Cara jalan (setup)
 

@@ -3,23 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Long Tail Daily Brief — Survival Radar Harian Solana</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.6}h1{font-size:1.4rem}.card{border:1px solid #ccc;border-radius:8px;padding:16px;margin:12px 0}small{color:#666}</style>
+<title>Long Tail Daily Brief — 8 Des 2026</title>
+<style>
+:root{--navy:#0b2545;--blue:#134074;--yellow:#f2b705;--ink:#1a1a1a;--muted:#5a6b7d;--line:#d7dee6;--up:#0a7d3b;--down:#c0392b;--bg:#f4f7fa}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--navy);color:#fff;padding:24px 16px}
+header .wrap,main{max-width:960px;margin:0 auto}
+header h1{margin:0;font-size:1.5rem}
+header p{margin:6px 0 0;color:#c8d6e5}
+header .tag{display:inline-block;background:var(--yellow);color:#222;font-weight:700;font-size:.8rem;border-radius:4px;padding:2px 8px;margin-top:10px}
+main{padding:16px}
+.warn{background:#fff8e1;border:1px solid #f0d48a;border-radius:8px;padding:12px 16px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+.card h2{margin:0 0 4px;font-size:1.15rem;color:var(--navy)}
+.card .sub{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid #eef2f6;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600}
+.up{color:var(--up);font-weight:700}
+.down{color:var(--down);font-weight:700}
+.flag{color:#8a6d00;font-size:.82rem}
+.poolname{font-weight:600}
+.pooladdr{color:var(--muted);font-size:.78rem;word-break:break-all}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat{background:#f4f7fa;border-radius:8px;padding:12px}
+.stat b{display:block;font-size:1.25rem;color:var(--navy)}
+.stat span{color:var(--muted);font-size:.85rem}
+footer{color:var(--muted);font-size:.85rem;padding:8px 16px 32px;max-width:960px;margin:0 auto}
+a{color:var(--blue)}
+@media(max-width:640px){table{font-size:.82rem}th:nth-child(5),td:nth-child(5){display:none}}
+</style>
 </head>
 <body>
+<header><div class="wrap">
 <h1>Long Tail Daily Brief</h1>
-<p>Survival Radar harian token long-tail Solana — data CoinGecko API.
-<strong>Data saja, bukan saran finansial. Bukan ajakan beli/jual.</strong></p>
-<div class="card">
-  <strong>Dashboard v1 — datang 9 Des 2026 (Hari 2)</strong>
-  <p>3 kartu: Trending hari ini, Baru lahir, Pasar global — dari snapshot
-  harian di <code>data/snapshots/</code>. Survival Radar (kemarin vs hari ini)
-  datang 10 Des.</p>
-  <p>Snapshot pertama sudah ada:
-  <a href="/data/snapshots/2026-12-08.json">data/snapshots/2026-12-08.json</a>
-  (20 trending + 20 new pools, 8 Des 2026).</p>
-</div>
-<p><small>Market data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>.
-Long Tail hackathon — CoinGecko API × Superteam Earn, track Analytics, Data &amp; Media.</small></p>
+<p>Survival Radar harian token long-tail Solana — data CoinGecko API.</p>
+<span class="tag" id="snap-date">Memuat…</span>
+</div></header>
+<main>
+<div class="warn"><strong>Data saja, bukan saran finansial. Bukan ajakan beli/jual.</strong><br>
+Flag risiko di bawah ini dihitung dari angka API (bukan dari CoinGecko): likuiditas kecil, umur pool muda, dan perubahan harga ekstrem.</div>
+
+<section class="card" id="global-card">
+<h2>Pasar global</h2>
+<p class="sub" id="global-sub">Memuat…</p>
+<div class="grid" id="global-grid"></div>
+</section>
+
+<section class="card">
+<h2>1 — Paling ramai hari ini</h2>
+<p class="sub">Top 10 trending pools Solana, diurutkan sesuai urutan CoinGecko. Volume dan likuiditas dalam USD.</p>
+<table>
+<thead><tr><th>Pool</th><th>24 jam</th><th>Volume 24j</th><th>Likuiditas</th><th>Trader unik 24j</th></tr></thead>
+<tbody id="trending-body"><tr><td colspan="5">Memuat…</td></tr></tbody>
+</table>
+</section>
+
+<section class="card">
+<h2>2 — Baru lahir 24 jam terakhir</h2>
+<p class="sub">Top 10 pool Solana terbaru. Umur dihitung dari waktu pool dibuat sampai snapshot diambil.</p>
+<table>
+<thead><tr><th>Pool</th><th>Umur</th><th>24 jam</th><th>Volume 24j</th><th>Likuiditas</th></tr></thead>
+<tbody id="new-body"><tr><td colspan="5">Memuat…</td></tr></tbody>
+</table>
+</section>
+
+<section class="card">
+<h2>3 — Yang dicari orang</h2>
+<p class="sub">Koin paling trending di pencarian CoinGecko saat snapshot diambil.</p>
+<div id="search-list">Memuat…</div>
+</section>
+</main>
+<footer>
+<p>Market data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>.
+Snapshot harian tersimpan di <code>data/snapshots/</code> (1×/hari, bukan live tiap load).
+Long Tail hackathon — CoinGecko API × Superteam Earn, track Analytics, Data &amp; Media.
+Survival Radar (kemarin vs hari ini) datang 10 Des 2026.</p>
+</footer>
+<script src="app.js"></script>
 </body>
 </html>
