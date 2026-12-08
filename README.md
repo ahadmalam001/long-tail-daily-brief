@@ -1,0 +1,79 @@
+# Long Tail Daily Brief — Survival Radar Harian Solana
+
+Daily briefing (dashboard + faceless video) dari data long-tail Solana.
+Setiap hari menjawab 3 hal dengan data saja, tanpa ajakan beli/jual:
+
+1. **Apa yang paling ramai hari ini?** — top trending pools Solana.
+2. **Apa yang baru lahir?** — pool baru 24 jam terakhir.
+3. **Yang kemarin ramai, hari ini bagaimana? (Survival Radar)** — pool yang
+   trending/new kemarin dilacak dari hari ke hari: likuiditasnya masih ada
+   atau menguap, harganya naik/turun berapa.
+
+Setiap pool diberi flag risiko transparan (likuiditas kecil, umur < 24 jam,
+mint/freeze authority masih aktif, top-10 holder terkonsentrasi).
+**Data saja, bukan saran finansial. Bukan ajakan beli/jual.**
+
+Dibangun untuk **Long Tail: a CoinGecko API Hackathon on Solana**
+(CoinGecko API × Superteam Earn), track **Analytics, Data & Media**.
+Deadline submit: 15 Dec 2026, 23:59 UTC. Hasil: 22 Dec 2026.
+
+## Status
+
+- **Hari 1 (8 Des 2026):** repo + server proxy + snapshot pertama
+  (`data/snapshots/2026-12-08.json`: 20 trending + 20 new pools).
+  Dashboard v1 menyusul Hari 2 (9 Des), Survival Radar Hari 3 (10 Des),
+  generator video Hari 5 (12 Des).
+
+## Cara jalan (setup)
+
+```bash
+cp .env.example .env        # isi COINGECKO_API_KEY dengan key Analyst kamu
+npm install                 # tidak ada dependensi runtime (Node 20+ saja)
+npm run snapshot            # ambil snapshot hari ini -> data/snapshots/YYYY-MM-DD.json
+npm start                   # server di http://localhost:3000
+```
+
+Server menyajikan dashboard statis dari `site/` dan proxy CoinGecko di
+`/api/cg/*`. **API key tidak pernah dikirim ke browser** — key hanya dibaca
+server dari `.env` dan diteruskan sebagai header ke CoinGecko.
+Jangan pernah commit `.env` (sudah di `.gitignore`).
+
+## How CoinGecko API is used
+
+Semua data pasar berasal dari CoinGecko API (Pro v3, `pro-api.coingecko.com`):
+
+| Kebutuhan | Endpoint |
+|---|---|
+| Trending pools Solana | `GET /onchain/networks/solana/trending_pools` |
+| Pool baru Solana | `GET /onchain/networks/solana/new_pools` |
+| Pasar global | `GET /global` |
+| Koin trending | `GET /search/trending` |
+| Detail + safety token | `GET /onchain/networks/solana/tokens/{address}/info` (GT Score, mint/freeze authority, holders) |
+| Candle pool (Survival Radar) | `GET /onchain/networks/solana/pools/{pool}/ohlcv/{timeframe}` |
+| Screening (lapis ke-2) | `GET /onchain/pools/megafilter` (Analyst+) |
+| Top holders (lapis ke-2) | `GET /onchain/networks/solana/tokens/{address}/top_holders` (Analyst+) |
+
+Data CoinGecko adalah inti produk: dashboard, snapshot harian, dan naskah
+video semuanya dibuat dari angka API ini. Atribusi CoinGecko tampil di
+dashboard dan di setiap tempat data ditampilkan.
+Skor/flag risiko yang kami hitung adalah milik kami, bukan field CoinGecko —
+ditulis jelas di UI.
+
+## How Solana is used
+
+Semua data pool/token diambil dari network `solana` di CoinGecko Onchain API
+(`/onchain/networks/solana/...`). Alamat pool dan mint token Solana adalah
+identitas utama setiap baris data dan kunci pelacakan Survival Radar dari
+hari ke hari. Tidak ada transaksi, tidak ada penandatanganan — hanya baca
+data onchain.
+
+## Data
+
+Market data by [CoinGecko API](https://www.coingecko.com/en/api).
+Snapshot harian tersimpan di `data/snapshots/YYYY-MM-DD.json` (1×/hari,
+bukan live tiap load) supaya Survival Radar bisa membandingkan hari ke hari
+dan dashboard tidak menghantam rate limit.
+
+## Lisensi
+
+MIT — lihat `LICENSE`.
