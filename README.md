@@ -25,6 +25,9 @@ Deadline submit: 15 Dec 2026, 23:59 UTC. Hasil: 22 Dec 2026.
   3 kartu (Trending / Baru lahir / Pasar global) + koin paling dicari,
   dibaca dari snapshot lokal di `site/data/`, tanpa API key.
   Survival Radar menyusul Hari 3 (10 Des), generator video Hari 5 (12 Des).
+- **Hari 3 (9 Des 2026):** snapshot kedua (`data/snapshots/2026-12-09.json`:
+  20 trending + 20 new pools, market cap global ~$1.757 triliun, dominasi
+  BTC 54,38%); dashboard kini membaca snapshot 9 Des.
 
 ## Cara jalan (setup)
 

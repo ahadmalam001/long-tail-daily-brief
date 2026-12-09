@@ -1,7 +1,7 @@
 // Long Tail Daily Brief — Dashboard v1.
 // Reads the daily snapshot JSON (site/data/YYYY-MM-DD.json). No API key,
 // no live fetch: the snapshot is taken 1x/day by scripts/snapshot.mjs.
-const SNAPSHOT = 'data/2026-12-08.json';
+const SNAPSHOT = 'data/2026-12-09.json';
 
 function usd(n) {
   const v = Number(n);
