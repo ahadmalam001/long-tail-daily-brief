@@ -28,6 +28,19 @@ Deadline submit: 15 Dec 2026, 23:59 UTC. Hasil: 22 Dec 2026.
 - **Hari 3 (9 Des 2026):** snapshot kedua (`data/snapshots/2026-12-09.json`:
   20 trending + 20 new pools, market cap global ~$1.757 triliun, dominasi
   BTC 54,38%); dashboard kini membaca snapshot 9 Des.
+- **Survival Radar (9 Des 2026, dikerjakan 9 Des sore):** bandingkan snapshot
+  8 vs 9 Des (`scripts/survival.mjs` → `data/survival-2026-12-09.json`,
+  tampil sebagai kartu 4 di dashboard): 8/20 trending 8 Des masih di top 20,
+  12 keluar; 0/20 pool baru 8 Des masih di top 20; median perubahan
+  likuiditas yang bertahan −5,5%; yang paling jatuh SATINU/SOL −78,9%.
+- **Flag risiko lapis-2 (9 Des 2026):** `scripts/risk.mjs` dari token-info
+  CoinGecko → `data/risk-2026-12-09.json` (6 token): GT Score, top-10 holder,
+  mint/freeze authority. Contoh: QBTC GT 65,0 + top-10 35,8% + holder 1.705;
+  CLAUDIA GT 93,2 tanpa flag.
+- **Generator video (kerangka, 9 Des 2026):** `video/brief-to-script.mjs`
+  mengubah snapshot + survival menjadi naskah narasi Bahasa Indonesia
+  60–90 detik (contoh 9 Des: 147 kata, ~59 detik, tanpa ajakan beli/jual).
+  VO + render menyusul 12 Des.
 
 ## Cara jalan (setup)
 

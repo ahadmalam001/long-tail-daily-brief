@@ -1,1 +1,18 @@
-{"description":"Daily briefing (dashboard + faceless video) from Solana long-tail data via CoinGecko API. Analytics, Data & Media track, Long Tail hackathon.","engines":{"node":">=20"},"license":"MIT","main":"server.mjs","name":"long-tail-daily-brief","scripts":{"snapshot":"node scripts/snapshot.mjs","start":"node server.mjs"},"type":"module","version":"0.1.0"}
+{
+  "description": "Daily briefing (dashboard + faceless video) from Solana long-tail data via CoinGecko API. Analytics, Data & Media track, Long Tail hackathon.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "main": "server.mjs",
+  "name": "long-tail-daily-brief",
+  "scripts": {
+    "snapshot": "node scripts/snapshot.mjs",
+    "start": "node server.mjs",
+    "survival": "node scripts/survival.mjs",
+    "risk": "node scripts/risk.mjs",
+    "brief": "node video/brief-to-script.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

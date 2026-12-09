@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-09",
+  "disclaimer": "Flag risiko dihitung dari angka CoinGecko API dengan aturan kami (lihat README). Data saja, bukan saran finansial.",
+  "attribution": "Market data by CoinGecko API",
+  "tokens": {
+    "2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump": {
+      "name": "Blip",
+      "symbol": "Blip",
+      "gt_score": 64.15584415584415,
+      "gt_verified": true,
+      "holders_count": 4154,
+      "top10_holder_pct": 24.3655,
+      "mint_authority": null,
+      "freeze_authority": null,
+      "is_honeypot": "unknown",
+      "flags": [
+        "GT Score rendah (<70)"
+      ]
+    },
+    "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM": {
+      "name": "Claudia",
+      "symbol": "CLAUDIA",
+      "gt_score": 93.24675324675324,
+      "gt_verified": true,
+      "holders_count": 19204,
+      "top10_holder_pct": 20.384,
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "is_honeypot": "unknown",
+      "flags": []
+    },
+    "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump": {
+      "name": "ni hao cat",
+      "symbol": "mihao",
+      "gt_score": 83.48051948051948,
+      "gt_verified": true,
+      "holders_count": 48861,
+      "top10_holder_pct": 25.3082,
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "is_honeypot": "unknown",
+      "flags": []
+    },
+    "6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump": {
+      "name": "QUANTUM SAFE BITCOIN",
+      "symbol": "QBTC",
+      "gt_score": 65.03896103896103,
+      "gt_verified": false,
+      "holders_count": 1705,
+      "top10_holder_pct": 35.8264,
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "is_honeypot": "unknown",
+      "flags": [
+        "GT Score rendah (<70)",
+        "Top-10 holder terkonsentrasi (>30%)",
+        "Holder sedikit (<2.000)"
+      ]
+    },
+    "CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH": {
+      "name": "Bitcoiner",
+      "symbol": "BITCOINER",
+      "gt_score": 60.259740259740255,
+      "gt_verified": false,
+      "holders_count": 3142,
+      "top10_holder_pct": 30.5505,
+      "mint_authority": null,
+      "freeze_authority": null,
+      "is_honeypot": "unknown",
+      "flags": [
+        "GT Score rendah (<70)",
+        "Top-10 holder terkonsentrasi (>30%)"
+      ]
+    },
+    "h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump": {
+      "name": "Justice for Liang Jie Cai",
+      "symbol": "LIANG",
+      "gt_score": 74.54545454545455,
+      "gt_verified": true,
+      "holders_count": 1986,
+      "top10_holder_pct": 27.6376,
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "is_honeypot": "unknown",
+      "flags": [
+        "Holder sedikit (<2.000)"
+      ]
+    }
+  }
+}
