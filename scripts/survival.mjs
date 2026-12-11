@@ -66,9 +66,14 @@ const liqChanges = surv.map((r) => r.liquidity_change_pct).filter((v) => v !== n
 const median = liqChanges.length ? liqChanges[Math.floor(liqChanges.length / 2)] : null;
 const biggestFall = [...surv].filter((r) => r.liquidity_change_pct !== null).sort((x, y) => x.liquidity_change_pct - y.liquidity_change_pct)[0] || null;
 
+const gapDays = Math.round((Date.parse(toDate) - Date.parse(fromDate)) / 86400000);
 const out = {
   from_date: fromDate,
   to_date: toDate,
+  gap_days: gapDays,
+  gap_note: gapDays === 1
+    ? 'Perbandingan harian (jeda 1 hari).'
+    : `Perbandingan jeda ${gapDays} hari (bukan harian) — snapshot hari di antaranya tidak diambil dan tidak di-backfill.`,
   from_fetched_at_wib: A.fetched_at_wib,
   to_fetched_at_wib: B.fetched_at_wib,
   disclaimer: 'Data saja, bukan saran finansial. Bukan ajakan beli/jual.',

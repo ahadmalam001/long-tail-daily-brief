@@ -1,9 +1,11 @@
 // Long Tail Daily Brief — Dashboard v1.
 // Reads the daily snapshot JSON (site/data/YYYY-MM-DD.json). No API key,
 // no live fetch: the snapshot is taken 1x/day by scripts/snapshot.mjs.
-const SNAPSHOT = 'data/2026-12-09.json';
-const SURVIVAL = 'data/survival-2026-12-09.json';
-const RISK = 'data/risk-2026-12-09.json';
+const SNAPSHOT = 'data/2026-12-11.json';
+const SURVIVAL = 'data/survival-2026-12-11.json';
+// Risk lapis-2 belum digenerate untuk 11 Des — file tidak ada, dashboard
+// jalan tanpa flag lapis-2 (flag 9 Des tidak dipakai ulang untuk pool 11 Des).
+const RISK = 'data/risk-2026-12-11.json';
 
 // Risk lapis-2 (dari token-info CoinGecko, aturan kami — lihat README):
 // GT Score, top-10 holder, jumlah holder, mint/freeze authority.
@@ -119,16 +121,18 @@ Promise.all([loadJson(SNAPSHOT), loadJson(SURVIVAL), loadJson(RISK)])
       '<span style="display:inline-block;background:#eef2f6;border-radius:16px;padding:4px 12px;margin:0 6px 6px 0">' +
       c.item.name + ' (' + c.item.symbol + ')</span>').join('');
 
-    // Card 4 — Survival Radar (kemarin vs hari ini, dari snapshot 8 vs 9 Des)
+    // Card 4 — Survival Radar (snapshot 9 vs 11 Des; jeda 2 hari, bukan
+    // harian — snapshot 10 Des tidak diambil dan tidak di-backfill)
     const survEl = document.getElementById('survival-body');
     const survSum = document.getElementById('survival-summary');
     if (survEl && surv) {
       const s = surv.summary;
-      survSum.textContent = 'Dari 20 pool trending 8 Des, ' + s.trending_survived +
-        ' masih di top 20 pada 9 Des dan ' + s.trending_disappeared + ' keluar. ' +
-        'Dari 20 pool baru 8 Des, ' + s.new_survived + ' masih di top 20. ' +
+      survSum.textContent = 'Jeda ' + surv.gap_days + ' hari (bukan harian): snapshot 10 Des tidak diambil, jadi ini perbandingan 9 Des ke 11 Des apa adanya. ' +
+        'Dari 20 pool trending 9 Des, ' + s.trending_survived +
+        ' masih di top 20 pada 11 Des dan ' + s.trending_disappeared + ' keluar. ' +
+        'Dari 20 pool baru 9 Des, ' + s.new_survived + ' masih di top 20. ' +
         'Median perubahan likuiditas yang bertahan: ' + pct(s.median_liquidity_change_pct_survivors) + '. ' +
-        'Harga dihitung dari harga token 8 Des ke 9 Des (bukan field 24 jam).';
+        'Harga dihitung dari harga token 9 Des ke 11 Des (bukan field 24 jam).';
       survEl.innerHTML = surv.trending.map((r) => '<tr><td><span class="poolname">' + r.name + '</span>' +
         '<br><span class="pooladdr">' + r.address.slice(0, 8) + '…' + r.address.slice(-4) + '</span></td>' +
         '<td>' + (r.survived ? '<span class="up">Bertahan</span>' : '<span class="down">Keluar dari top 20</span>') + '</td>' +

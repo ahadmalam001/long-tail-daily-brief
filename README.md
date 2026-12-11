@@ -41,6 +41,16 @@ Deadline submit: 15 Dec 2026, 23:59 UTC. Hasil: 22 Dec 2026.
   mengubah snapshot + survival menjadi naskah narasi Bahasa Indonesia
   60–90 detik (contoh 9 Des: 147 kata, ~59 detik, tanpa ajakan beli/jual).
   VO + render menyusul 12 Des.
+- **Snapshot 11 Des 2026 (diambil 11 Des 15:26 WIB):** snapshot ketiga
+  (`data/snapshots/2026-12-11.json`: 20 trending + 20 new pools, market cap
+  global ~$1,720 triliun, dominasi BTC 54,0%); dashboard kini membaca
+  snapshot 11 Des. **Snapshot 10 Des tidak pernah diambil dan tidak
+  di-backfill** — Survival Radar kali ini membandingkan 9 vs 11 Des,
+  jeda 2 hari (bukan harian), dilabeli apa adanya di
+  `data/survival-2026-12-11.json` (`gap_days: 2`) dan di dashboard:
+  7/20 trending 9 Des masih di top 20 pada 11 Des, 13 keluar; 0/20 pool
+  baru 9 Des masih di top 20; median perubahan likuiditas yang bertahan
+  −3,2%. Flag risiko lapis-2 belum digenerate untuk 11 Des.
 
 ## Cara jalan (setup)
 
