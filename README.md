@@ -52,6 +52,15 @@ Deadline submit: 15 Dec 2026, 23:59 UTC. Hasil: 22 Dec 2026.
   baru 9 Des masih di top 20; median perubahan likuiditas yang bertahan
   −3,2%. Flag risiko lapis-2 belum digenerate untuk 11 Des.
 
+- **Snapshot 12 Des 2026 (diambil 12 Des 16:25 WIB):** snapshot keempat
+  (`data/snapshots/2026-12-12.json`: 20 trending + 20 new pools, market cap
+  global ~$1,759 triliun, dominasi BTC 54,3%); dashboard kini membaca
+  snapshot 12 Des. Survival Radar membandingkan 11 vs 12 Des, jeda 1 hari
+  (`data/survival-2026-12-12.json`, `gap_days: 1`): 6/20 trending 11 Des
+  masih di top 20 pada 12 Des, 14 keluar; 0/20 pool baru 11 Des masih di
+  top 20; median perubahan likuiditas yang bertahan +9,2%. Flag risiko
+  lapis-2 belum digenerate untuk 12 Des.
+
 ## Cara jalan (setup)
 
 ```bash

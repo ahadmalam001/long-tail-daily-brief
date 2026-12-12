@@ -1,11 +1,11 @@
 // Long Tail Daily Brief — Dashboard v1.
 // Reads the daily snapshot JSON (site/data/YYYY-MM-DD.json). No API key,
 // no live fetch: the snapshot is taken 1x/day by scripts/snapshot.mjs.
-const SNAPSHOT = 'data/2026-12-11.json';
-const SURVIVAL = 'data/survival-2026-12-11.json';
-// Risk lapis-2 belum digenerate untuk 11 Des — file tidak ada, dashboard
-// jalan tanpa flag lapis-2 (flag 9 Des tidak dipakai ulang untuk pool 11 Des).
-const RISK = 'data/risk-2026-12-11.json';
+const SNAPSHOT = 'data/2026-12-12.json';
+const SURVIVAL = 'data/survival-2026-12-12.json';
+// Risk lapis-2 belum digenerate untuk 12 Des — file tidak ada, dashboard
+// jalan tanpa flag lapis-2 (flag 9 Des tidak dipakai ulang untuk pool 12 Des).
+const RISK = 'data/risk-2026-12-12.json';
 
 // Risk lapis-2 (dari token-info CoinGecko, aturan kami — lihat README):
 // GT Score, top-10 holder, jumlah holder, mint/freeze authority.
