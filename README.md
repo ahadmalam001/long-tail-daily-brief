@@ -61,6 +61,26 @@ Deadline submit: 15 Dec 2026, 23:59 UTC. Hasil: 22 Dec 2026.
   top 20; median perubahan likuiditas yang bertahan +9,2%. Flag risiko
   lapis-2 belum digenerate untuk 12 Des.
 
+- **Snapshot 13 Des 2026 (diambil 13 Des 16:12 WIB):** snapshot kelima
+  (`data/snapshots/2026-12-13.json`: 20 trending + 20 new pools, market cap
+  global ~$1,775 triliun, dominasi BTC 54,4%); dashboard kini membaca
+  snapshot 13 Des. Survival Radar membandingkan 12 vs 13 Des, jeda 1 hari
+  (`data/survival-2026-12-13.json`, `gap_days: 1`): 10/20 trending 12 Des
+  masih di top 20 pada 13 Des, 10 keluar; 0/20 pool baru 12 Des masih di
+  top 20; median perubahan likuiditas yang bertahan +0,7%. Snapshot
+  10 Des tetap tidak diambil dan tidak di-backfill. Flag risiko
+  lapis-2 belum digenerate untuk 13 Des.
+
+## Screenshots
+
+Dashboard dengan snapshot 13 Des 2026 (data CoinGecko API):
+
+![Dashboard Long Tail Daily Brief](docs/screenshots/01-dashboard.png)
+
+![Top trending pools Solana + flag risiko](docs/screenshots/02-trending-pools.png)
+
+![Survival Radar 2026-12-12 vs 2026-12-13](docs/screenshots/03-survival-radar.png)
+
 ## Cara jalan (setup)
 
 ```bash

@@ -1,11 +1,11 @@
 // Long Tail Daily Brief — Dashboard v1.
 // Reads the daily snapshot JSON (site/data/YYYY-MM-DD.json). No API key,
 // no live fetch: the snapshot is taken 1x/day by scripts/snapshot.mjs.
-const SNAPSHOT = 'data/2026-12-12.json';
-const SURVIVAL = 'data/survival-2026-12-12.json';
-// Risk lapis-2 belum digenerate untuk 12 Des — file tidak ada, dashboard
-// jalan tanpa flag lapis-2 (flag 9 Des tidak dipakai ulang untuk pool 12 Des).
-const RISK = 'data/risk-2026-12-12.json';
+const SNAPSHOT = 'data/2026-12-13.json';
+const SURVIVAL = 'data/survival-2026-12-13.json';
+// Risk lapis-2 belum digenerate untuk 13 Des — file tidak ada, dashboard
+// jalan tanpa flag lapis-2 (flag 9 Des tidak dipakai ulang untuk pool 13 Des).
+const RISK = 'data/risk-2026-12-13.json';
 
 // Risk lapis-2 (dari token-info CoinGecko, aturan kami — lihat README):
 // GT Score, top-10 holder, jumlah holder, mint/freeze authority.
@@ -25,11 +25,13 @@ function riskFlagsFor(pool) {
 }
 
 function usd(n) {
+  if (n === null || n === undefined) return '—';
   const v = Number(n);
   if (!isFinite(v)) return '—';
   return '$' + v.toLocaleString('en-US', { maximumFractionDigits: 0 });
 }
 function pct(v) {
+  if (v === null || v === undefined) return '—';
   const n = Number(v);
   if (!isFinite(n)) return '—';
   return (n >= 0 ? '+' : '') + n.toFixed(1) + '%';
@@ -121,18 +123,30 @@ Promise.all([loadJson(SNAPSHOT), loadJson(SURVIVAL), loadJson(RISK)])
       '<span style="display:inline-block;background:#eef2f6;border-radius:16px;padding:4px 12px;margin:0 6px 6px 0">' +
       c.item.name + ' (' + c.item.symbol + ')</span>').join('');
 
-    // Card 4 — Survival Radar (snapshot 9 vs 11 Des; jeda 2 hari, bukan
-    // harian — snapshot 10 Des tidak diambil dan tidak di-backfill)
+    // Card 4 — Survival Radar. Semua label tanggal diambil dari file
+    // survival (from_date/to_date/gap_days), tidak pernah ditulis manual,
+    // supaya tidak basi saat snapshot berganti hari.
     const survEl = document.getElementById('survival-body');
     const survSum = document.getElementById('survival-summary');
     if (survEl && surv) {
       const s = surv.summary;
-      survSum.textContent = 'Jeda ' + surv.gap_days + ' hari (bukan harian): snapshot 10 Des tidak diambil, jadi ini perbandingan 9 Des ke 11 Des apa adanya. ' +
-        'Dari 20 pool trending 9 Des, ' + s.trending_survived +
-        ' masih di top 20 pada 11 Des dan ' + s.trending_disappeared + ' keluar. ' +
-        'Dari 20 pool baru 9 Des, ' + s.new_survived + ' masih di top 20. ' +
+      const from = surv.from_date, to = surv.to_date;
+      const title = document.getElementById('survival-title');
+      if (title) title.textContent = '4 — Survival Radar: ' + from + ' vs ' + to +
+        ' (jeda ' + surv.gap_days + ' hari)';
+      const head = document.getElementById('survival-head');
+      if (head) head.innerHTML = '<th>Pool (' + from + ')</th><th>Status ' + to +
+        '</th><th>Likuiditas ' + from + ' → ' + to + '</th><th>Perubahan likuiditas</th>' +
+        '<th>Harga ' + from + ' → ' + to + '</th>';
+      const note = document.getElementById('survival-note');
+      if (note) note.textContent = 'Pool yang keluar dari top 20 tidak terlacak likuiditas/harganya di snapshot ' +
+        to + ' — angkanya tidak dikarang, ditampilkan "—". Data saja, bukan saran finansial.';
+      survSum.textContent = (surv.gap_note || ('Jeda ' + surv.gap_days + ' hari.')) + ' ' +
+        'Dari ' + s.trending_total + ' pool trending ' + from + ', ' + s.trending_survived +
+        ' masih di top 20 pada ' + to + ' dan ' + s.trending_disappeared + ' keluar. ' +
+        'Dari ' + s.new_total + ' pool baru ' + from + ', ' + s.new_survived + ' masih di top 20. ' +
         'Median perubahan likuiditas yang bertahan: ' + pct(s.median_liquidity_change_pct_survivors) + '. ' +
-        'Harga dihitung dari harga token 9 Des ke 11 Des (bukan field 24 jam).';
+        'Harga dihitung dari harga token ' + from + ' ke ' + to + ' (bukan field 24 jam).';
       survEl.innerHTML = surv.trending.map((r) => '<tr><td><span class="poolname">' + r.name + '</span>' +
         '<br><span class="pooladdr">' + r.address.slice(0, 8) + '…' + r.address.slice(-4) + '</span></td>' +
         '<td>' + (r.survived ? '<span class="up">Bertahan</span>' : '<span class="down">Keluar dari top 20</span>') + '</td>' +
